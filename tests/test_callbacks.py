@@ -1,18 +1,10 @@
 import pandas as pd
 import pytest
 
-from src.app.callbacks import cached_prices, controls, update_page
+from src.app.callbacks import controls, update_page
 from src.app.main import create_app
-from src.data.loader import load_prices
+from src.data.loader import load_prices, read_sample
 from src.data.validation import DataError
-
-
-@pytest.fixture(autouse=True)
-def empty_cache():
-    """Chaque test repart sans prix en mémoire."""
-    cached_prices.cache_clear()
-    yield
-    cached_prices.cache_clear()
 
 
 @pytest.fixture
@@ -44,6 +36,19 @@ def test_app_connects_the_controls_to_the_page():
     assert app.layout["source"].value == "sample"
     (callback,) = app.callback_map.values()
     assert [item["id"] for item in callback["inputs"]] == ["period", "metric", "source"]
+
+
+def test_startup_and_first_update_call_yahoo_once(monkeypatch):
+    calls = []
+
+    def fake_yahoo(start, end):
+        calls.append((start, end))
+        return read_sample()
+
+    monkeypatch.setattr("src.data.loader.read_yahoo", fake_yahoo)
+    create_app()
+    update_page("1A", "base100", "yahoo")
+    assert len(calls) == 1
 
 
 def test_period_change_restarts_base_100():

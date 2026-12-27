@@ -43,7 +43,7 @@ def test_yahoo_is_the_default_source_without_banner(monkeypatch):
         requested.append(source)
         return load_prices("sample")
 
-    monkeypatch.setattr("src.app.main.load_prices", fake_load)
+    monkeypatch.setattr("src.app.callbacks.load_prices", fake_load)
     app = create_app()
     assert requested == ["yahoo"]
     assert app.layout["message"].children is None
@@ -54,7 +54,7 @@ def test_data_error_shows_a_message_instead_of_crashing(monkeypatch):
     def failing_load(source):
         raise DataError("Yahoo Finance est indisponible")
 
-    monkeypatch.setattr("src.app.main.load_prices", failing_load)
+    monkeypatch.setattr("src.app.callbacks.load_prices", failing_load)
     app = create_app()
     message = app.layout["message"].children
     assert message.className == "error-message"
