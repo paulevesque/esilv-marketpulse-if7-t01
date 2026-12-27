@@ -10,7 +10,7 @@
 
 - Classe et équipe : IF7, groupe 1 (DevinciShark)
 - Dépôt GitHub : https://github.com/paulevesque/esilv-marketpulse-if7-t01
-- Date de remise : À COMPLÉTER
+- Date de remise : à confirmer par l'intervenant
 - Symboles : validés par l'intervenant
 
 ## 2. Question financière
@@ -43,7 +43,7 @@ différents, ce qui rend la comparaison intéressante.
 - Valeurs manquantes : la couche de données les conserve. Les calculs utilisent seulement les
   dates communes aux trois séries. Aucun prix n'est inventé ni recopié.
 - Hors ligne : `data/sample/prices.csv` contient des données fictives pour les tests. Le
-  dashboard doit le signaler.
+  dashboard le signale par un bandeau.
 
 ## 5. Indicateurs et dashboard
 
@@ -72,11 +72,13 @@ premier. C'est le contrat entre les trois couches.
 | Fichier | Fonctions | Issue |
 |---|---|---|
 | `src/data/loader.py` | `load_prices(source, start, end)` | #1, #2 |
+| `src/data/yahoo.py` | `read_yahoo` | #2 |
 | `src/analytics/performance.py` | `align_prices`, `daily_returns`, `cumulative_returns`, `rebase_100` | #5 |
 | `src/analytics/relative.py` | `filter_period`, `relative_performance` | #6 |
 | `src/analytics/summary.py` | `summary_table` | #4 |
 | `src/app/components.py` | `kpi_cards`, `sample_banner` | #7 |
 | `src/app/figures.py`, `src/app/main.py` | `comparison_figure`, `create_app` | #8 |
+| `src/app/layout.py` | `page_layout`, `results_layout` | #8 |
 | `src/app/callbacks.py` | `controls`, `register_callbacks` | #9 |
 
 ## 7. Backlog
@@ -99,13 +101,11 @@ La version `v1.0.0` sera un tag annoté, créé par le référent après la dern
 
 ## 8. Lancement et tests
 
-    python -m venv .venv
-    source .venv/bin/activate
-    pip install -r requirements.txt
-    pytest -q
-    python -m src.app.main
+    ./scripts/setup.sh
+    ./scripts/check.sh
+    ./scripts/run.sh
 
-La dernière commande sera disponible après l'issue #8.
+Le dashboard s'ouvre sur http://127.0.0.1:8050. Les détails sont dans le [README](../README.md).
 
 ## 9. Risques et exclusions
 
