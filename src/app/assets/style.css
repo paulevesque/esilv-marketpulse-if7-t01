@@ -15,6 +15,7 @@ h1 {
   flex-wrap: wrap;
   gap: 24px;
   margin: 12px 0;
+  --Dash-Fill-Interactive-Strong: #222; /* remplace le violet de Dash */
 }
 
 .kpi-table {
