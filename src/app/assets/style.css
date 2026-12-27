@@ -1,0 +1,56 @@
+body {
+  margin: 16px 24px;
+  background: #fff;
+  color: #222;
+  font: 14px Arial, Helvetica, sans-serif;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 12px 0;
+}
+
+.kpi-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.kpi-table th,
+.kpi-table td {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  text-align: right;
+}
+
+.kpi-table th:first-child,
+.kpi-table td:first-child {
+  text-align: left;
+}
+
+.kpi-table .positive {
+  color: #1b7f3b;
+}
+
+.kpi-table .negative {
+  color: #b00020;
+}
+
+.sample-banner,
+.error-message {
+  margin: 12px 0;
+  padding: 8px 10px;
+  border: 1px solid #222;
+  font-weight: bold;
+}
+
+.error-message {
+  border-color: #b00020;
+  color: #b00020;
+}
